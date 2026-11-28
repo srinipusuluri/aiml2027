@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI/ML Algorithms Guide</title>
+<style>
+:root{--bg:#07070f;--panel:#10102a;--panel2:#161636;--fg:#e8e8f4;--mute:#9a9ab8;--rule:#2a2a50;--a:#a78bfa;--code:#0a0a1c;--link:#93c5fd;--warnbg:#241c08;--warnb:#6b5a1e;--figbg:#0d1130;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f4ef;--panel:#fff;--panel2:#f0eee6;--fg:#1b1b24;--mute:#5d5d6e;--rule:#d8d5ca;--a:#6d28d9;--code:#efede6;--link:#1d4ed8;--warnbg:#fff4d6;--warnb:#d6b24a;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5f4ef;--panel:#fff;--panel2:#f0eee6;--fg:#1b1b24;--mute:#5d5d6e;--rule:#d8d5ca;--a:#6d28d9;--code:#efede6;--link:#1d4ed8;--warnbg:#fff4d6;--warnb:#d6b24a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header{max-width:900px;margin:0 auto;padding:18px 0 8px;text-align:center;position:relative}
+h1{font-size:clamp(1.25rem,3.6vw,1.7rem);margin:0 0 4px}
+.sub{color:var(--mute);font-size:.85rem}
+.tbtn{position:absolute;right:0;top:14px;background:var(--panel);color:var(--fg);border:1px solid var(--rule);border-radius:18px;padding:5px 12px;font:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
+@media(max-width:560px){.tbtn{position:static;margin-top:8px}}
+.tabs{position:sticky;top:0;z-index:20;display:flex;overflow-x:auto;gap:2px;background:var(--bg);border-bottom:1px solid var(--rule);margin:0 auto;max-width:900px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-size:.78rem;font-weight:700;padding:10px 11px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--fg)}.tab.on{color:var(--fg);border-bottom-color:var(--tc)}
+.tab:focus-visible,.tbtn:focus-visible,.opt:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:18px 0 40px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.25rem;margin:4px 0 10px}h3{font-size:.95rem;margin:18px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 10px}
+.g{display:grid;gap:10px;margin:12px 0}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:10px;padding:12px 14px;min-width:0}
+.card h4{margin:0 0 4px;font-size:.92rem}.card p{margin:0;font-size:.85rem;color:var(--mute)}
+.note{background:var(--panel2);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.88rem}
+.note.warn{background:var(--warnbg);border-color:var(--warnb)}
+figure{margin:14px 0}.fb{background:var(--figbg);border:1px solid var(--rule);border-radius:10px;padding:6px;overflow-x:auto}.fb svg{display:block;width:100%;height:auto;min-width:520px}
+figcaption{font-size:.8rem;color:var(--mute);margin-top:5px}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:.82rem;background:var(--panel);border:1px solid var(--rule)}
+th{background:var(--panel2);text-align:left;padding:7px 9px;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+td{padding:7px 9px;border-top:1px solid var(--rule);vertical-align:top;min-width:110px}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem}code{background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;overflow-x:auto;margin:10px 0}
+a{color:var(--link)}.src{font-size:.78rem;color:var(--mute)}
+.chk{padding-left:1.1rem;margin:6px 0}.chk li{margin-bottom:4px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:.85rem}
+.ctl input[type=range]{flex:1 1 200px}
+.btn{background:var(--panel2);color:var(--fg);border:1px solid var(--rule);border-radius:16px;padding:5px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+/* high school */
+.hs{display:flex;flex-direction:column;gap:12px}
+.hs-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:linear-gradient(160deg,#16205a,#0d1130);border:2px solid #2b3a8f;border-radius:16px;padding:14px;color:#fff}
+.hs-def{flex:1 1 260px;min-width:0}.hs-def p{font-size:1.02rem;font-weight:700;line-height:1.5;margin:6px 0 0}
+.pill{background:#facc15;color:#1a1a2e;font-weight:900;font-size:.78rem;border-radius:20px;padding:4px 14px;display:inline-block}
+mark{background:#facc15;color:#111;border-radius:4px;padding:0 4px}
+.hs-sign{background:#fff;color:#1a1a2e;border:3px solid #3b5bdb;border-radius:14px;padding:8px 14px;font-weight:900;text-align:center;line-height:1.6}
+.hs-c{background:linear-gradient(160deg,#101a4d,#0b1030);border:2px solid #2b3a8f;border-radius:16px;padding:12px;color:#fff}
+.ttl{text-align:center;font-weight:900;border-radius:20px;padding:5px;margin-bottom:10px;color:#fff}.a .ttl{background:linear-gradient(90deg,#5b21b6,#3b5bdb)}.b .ttl{background:linear-gradient(90deg,#1d4ed8,#0ea5e9)}.c .ttl{background:linear-gradient(90deg,#15803d,#22c55e)}
+.st{display:flex;gap:9px;background:#eef0ff;color:#1a1a2e;border-radius:12px;padding:8px 10px;font-size:.82rem;font-weight:600}.st b{flex:0 0 26px;height:26px;border-radius:50%;background:#5b21b6;color:#fff;display:flex;align-items:center;justify-content:center}
+.ar{text-align:center;color:#a78bfa;font-weight:900}
+.bub{background:#fff;color:#1a1a2e;border-radius:14px;padding:8px 12px;font-weight:800;font-size:.84rem;margin-bottom:8px}
+.mini{font-size:.82rem;margin:0 0 8px;color:#dfe3ff}
+.why{background:#ecfdf5;color:#14301f;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:.82rem;font-weight:700}
+.hs-key{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#1b1340;border:2px solid #a855f7;border-radius:16px;padding:12px 14px;color:#fff}.hs-key b{background:#facc15;color:#111;border-radius:20px;padding:6px 14px}.hs-key p{margin:0;flex:1 1 220px;font-weight:700}
+.quiz{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px}.quiz h3{margin-top:0}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin-bottom:6px;font:inherit;cursor:pointer}
+.opt.ok{background:#14532d;color:#fff;border-color:#22c55e}.opt.bad{background:#5c1a1a;color:#fff;border-color:#ef4444}
+.fb2{font-size:.85rem;min-height:1.2em;color:var(--mute)}
+</style></head><body>
+<header><button class="tbtn" id="th" type="button" aria-label="Toggle light and dark theme">Light</button>
+<h1>🤖 AI &amp; Machine Learning: the Important Algorithms</h1>
+<div class="sub">From linear regression to transformers, diffusion and reinforcement learning · plain explanations, formulas and when to use each</div></header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main>
+
+<section class="panel on" id="p0"><h2>The big picture</h2>
+<p><b>Machine learning</b> is building programs that improve at a task from data instead of hand-written rules. <b>Deep learning</b> is the subset that uses many-layered neural networks. <b>AI</b> is the broader goal of machines doing tasks that normally need intelligence.</p>
+<figure><div class="fb"><svg viewBox="0 0 760 220" role="img" aria-label="Nested circles: AI contains ML contains deep learning contains generative models" font-family="Inter,system-ui,sans-serif"><rect width="760" height="220" rx="10" fill="#0d1130"/>
+<ellipse cx="200" cy="112" rx="185" ry="98" fill="#4c1d95" fill-opacity=".55" stroke="#a78bfa"/><text x="200" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Artificial Intelligence</text>
+<ellipse cx="200" cy="130" rx="140" ry="70" fill="#1d4ed8" fill-opacity=".55" stroke="#60a5fa"/><text x="200" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Machine Learning</text>
+<ellipse cx="200" cy="148" rx="95" ry="42" fill="#0e7490" fill-opacity=".7" stroke="#22d3ee"/><text x="200" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Deep Learning</text><text x="200" y="158" text-anchor="middle" font-size="10.5" fill="#e6e8ff">CNNs, transformers, diffusion</text>
+<text x="470" y="40" font-size="12.5" font-weight="700" fill="#fbbf24">Three ways machines learn</text>
+<text x="470" y="68" font-size="12" fill="#c9cef0"><tspan font-weight="700" fill="#4ade80">Supervised:</tspan> learn from labeled examples</text>
+<text x="470" y="92" font-size="12" fill="#c9cef0">(spam / not spam, house price)</text>
+<text x="470" y="122" font-size="12" fill="#c9cef0"><tspan font-weight="700" fill="#60a5fa">Unsupervised:</tspan> find structure without labels</text>
+<text x="470" y="146" font-size="12" fill="#c9cef0">(customer groups, compression)</text>
+<text x="470" y="176" font-size="12" fill="#c9cef0"><tspan font-weight="700" fill="#f472b6">Reinforcement:</tspan> learn by trial, reward, penalty</text>
+<text x="470" y="200" font-size="12" fill="#c9cef0">(games, robots, tuning chatbots)</text></svg></div>
+<figcaption><b>Figure 1.</b> How the terms nest, and the three learning paradigms. Self-supervised learning (predict a hidden part of the data) powers modern language models.</figcaption></figure>
+<h3>The universal recipe</h3>
+<div class="g g3"><div class="card" style="--c:#a78bfa"><h4>1 · Model</h4><p>A function with adjustable numbers (parameters) that maps inputs to outputs.</p></div><div class="card" style="--c:#fbbf24"><h4>2 · Loss</h4><p>A score for how wrong the predictions are on the training data.</p></div><div class="card" style="--c:#34d399"><h4>3 · Optimize</h4><p>Adjust parameters to reduce the loss, usually with gradient descent. Check on unseen data.</p></div></div>
+<div class="note">Almost every algorithm in this guide is a different choice of <b>model</b>, <b>loss</b> and <b>optimizer</b>. Keeping that frame makes them easier to compare.</div></section>
+
+<section class="panel" id="p1"><h2>Core math: loss and gradient descent</h2>
+<p>A <b>loss function</b> measures error. A <b>gradient</b> says which direction increases the loss fastest, so we step the opposite way:</p>
+<pre>θ_new = θ_old − η · ∇L(θ_old)        η = learning rate</pre>
+<div class="tw"><table><tr><th>Loss</th><th>Formula</th><th>Used for</th></tr>
+<tr><td>Mean squared error</td><td><code>(1/n) Σ (y − ŷ)²</code></td><td>Regression</td></tr>
+<tr><td>Cross-entropy</td><td><code>− Σ y · log(ŷ)</code></td><td>Classification, language models</td></tr>
+<tr><td>Hinge</td><td><code>max(0, 1 − y·f(x))</code></td><td>Support vector machines</td></tr></table></div>
+<h3>Try it: gradient descent on f(x) = x²</h3>
+<div class="ctl"><label for="lr">Learning rate η = <b id="lrv">0.30</b></label><input id="lr" type="range" min="0.02" max="1.05" step="0.01" value="0.30"><button class="btn" id="gdgo" type="button">Run 12 steps</button></div>
+<div class="fb"><svg id="gd" viewBox="0 0 640 220" role="img" aria-label="Gradient descent on a parabola" font-family="Inter,system-ui,sans-serif" style="min-width:520px"><rect width="640" height="220" rx="8" fill="#0d1130"/></svg></div>
+<p class="src" id="gdmsg">Start at x = 4. A small η crawls, a good η converges, and η above 1 overshoots and diverges (the gradient of x² is 2x, so the update is x ← x(1 − 2η)).</p>
+<h3>Variants</h3>
+<div class="tw"><table><tr><th>Optimizer</th><th>Idea</th></tr>
+<tr><td>Batch / mini-batch / stochastic</td><td>Compute the gradient on all, a small batch of, or one example per step. Mini-batch is the standard compromise.</td></tr>
+<tr><td>Momentum</td><td>Keep a running average of past gradients to smooth noisy updates.</td></tr>
+<tr><td>RMSProp / Adam</td><td>Adapt the step size per parameter. Adam (momentum + adaptive scaling) is the common default for deep nets.</td></tr></table></div></section>
+
+<section class="panel" id="p2"><h2>Regression and linear models</h2>
+<div class="g g2">
+<div class="card" style="--c:#60a5fa"><h4>📈 Linear regression</h4><p>Predicts a number as a weighted sum: <code>ŷ = w·x + b</code>. Fit by minimizing squared error (closed form or gradient descent). Fast and interpretable; assumes a roughly linear relationship.</p></div>
+<div class="card" style="--c:#34d399"><h4>🎚️ Ridge and Lasso</h4><p>Linear regression plus a penalty on weight size to fight overfitting. Ridge (L2) shrinks weights; Lasso (L1) can push some to exactly zero, which selects features.</p></div>
+<div class="card" style="--c:#f472b6"><h4>🔀 Logistic regression</h4><p>Classification. Squash a linear score through a sigmoid <code>σ(z)=1/(1+e^−z)</code> to get a probability. Trained with cross-entropy. A strong baseline.</p></div>
+<div class="card" style="--c:#fbbf24"><h4>🧮 Softmax regression</h4><p>Multi-class version of logistic regression. The same softmax appears at the end of most neural classifiers and language models.</p></div></div>
+<pre># logistic regression training loop (pseudocode)
+for epoch in range(E):
+    p = sigmoid(X @ w + b)               # predicted probabilities
+    grad_w = X.T @ (p - y) / n           # gradient of cross-entropy
+    w -= lr * grad_w;  b -= lr * mean(p - y)</pre>
+<div class="note"><b>Use when:</b> you need a fast, explainable baseline, have mostly linear signal, or have little data. <b>Watch for:</b> correlated features, outliers (squared error is sensitive) and unscaled inputs.</div></section>
+
+<section class="panel" id="p3"><h2>Trees and ensembles</h2>
+<p>A <b>decision tree</b> asks a series of yes/no questions about features. At each node it picks the split that makes the groups most "pure", measured by Gini impurity <code>1 − Σ pᵢ²</code> or entropy <code>−Σ pᵢ log pᵢ</code>.</p>
+<figure><div class="fb"><svg viewBox="0 0 680 210" role="img" aria-label="Small decision tree for loan approval" font-family="Inter,system-ui,sans-serif"><defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa3c7"/></marker></defs><rect width="680" height="210" rx="10" fill="#0d1130"/>
+<rect x="250" y="12" width="180" height="40" rx="9" fill="#1d4ed8"/><text x="340" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Income &gt; 50K?</text>
+<rect x="100" y="88" width="170" height="40" rx="9" fill="#7e22ce"/><text x="185" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Debt ratio &lt; 0.4?</text>
+<rect x="430" y="88" width="160" height="40" rx="9" fill="#b45309"/><text x="510" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Credit score &gt; 650?</text>
+<rect x="30" y="160" width="110" height="36" rx="9" fill="#166534"/><text x="85" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Approve</text>
+<rect x="190" y="160" width="110" height="36" rx="9" fill="#991b1b"/><text x="245" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Decline</text>
+<rect x="400" y="160" width="110" height="36" rx="9" fill="#166534"/><text x="455" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Approve</text>
+<rect x="540" y="160" width="110" height="36" rx="9" fill="#991b1b"/><text x="595" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Decline</text>
+<g stroke="#9aa3c7" stroke-width="2" marker-end="url(#a1)"><line x1="300" y1="52" x2="210" y2="86"/><line x1="380" y1="52" x2="470" y2="86"/><line x1="150" y1="128" x2="100" y2="158"/><line x1="220" y1="128" x2="240" y2="158"/><line x1="480" y1="128" x2="456" y2="158"/><line x1="540" y1="128" x2="582" y2="158"/></g>
+<text x="235" y="64" font-size="10.5" fill="#c9cef0">no</text><text x="430" y="64" font-size="10.5" fill="#c9cef0">yes</text></svg></div><figcaption><b>Figure 2.</b> An illustrative tree (made-up thresholds). Easy to read, but a single deep tree overfits.</figcaption></figure>
+<div class="tw"><table><tr><th>Method</th><th>How it works</th><th>Strength</th></tr>
+<tr><td><b>Random forest</b></td><td>Bagging: train many trees on random resamples of the data and random subsets of features, then average or vote.</td><td>Robust, little tuning, reduces variance</td></tr>
+<tr><td><b>Gradient boosting</b> (GBM, XGBoost, LightGBM, CatBoost)</td><td>Boosting: add small trees one at a time, each fitting the errors (negative gradient of the loss) of the ensemble so far.</td><td>Often the most accurate on tabular data</td></tr>
+<tr><td><b>AdaBoost</b></td><td>Re-weight misclassified examples so later weak learners focus on them.</td><td>Historic, simple boosting example</td></tr></table></div>
+<div class="note"><b>Rule of thumb:</b> for structured, spreadsheet-style data, try gradient-boosted trees before a neural network. Trees need no feature scaling and handle mixed feature types well.</div></section>
+
+<section class="panel" id="p4"><h2>kNN, SVM, Naive Bayes</h2>
+<div class="g g3">
+<div class="card" style="--c:#22d3ee"><h4>👥 k-Nearest Neighbors</h4><p>Classify a point by majority vote of its k closest training points. No training step; slow at prediction on large data. Needs scaled features. Suffers in very high dimensions.</p></div>
+<div class="card" style="--c:#f97316"><h4>📐 Support Vector Machine</h4><p>Finds the boundary with the widest margin between classes. The kernel trick (e.g. RBF) lets it separate non-linear data. Strong on small to medium datasets; scales poorly to huge ones.</p></div>
+<div class="card" style="--c:#c084fc"><h4>🎲 Naive Bayes</h4><p>Applies Bayes' rule <code>P(class|x) ∝ P(class)·Π P(xᵢ|class)</code> assuming features are independent. The assumption is wrong but it works surprisingly well for text and spam filtering, and trains instantly.</p></div></div>
+<div class="tw"><table><tr><th></th><th>kNN</th><th>SVM</th><th>Naive Bayes</th></tr>
+<tr><td>Training cost</td><td>None (stores data)</td><td>High on big data</td><td>Very low</td></tr>
+<tr><td>Prediction cost</td><td>High</td><td>Low to medium</td><td>Very low</td></tr>
+<tr><td>Interpretable</td><td>Somewhat</td><td>Low with kernels</td><td>Yes</td></tr>
+<tr><td>Good for</td><td>Small data, recommendations baselines</td><td>Small, clean, high-dimensional data</td><td>Text, quick baselines</td></tr></table></div></section>
+
+<section class="panel" id="p5"><h2>Clustering and dimensionality reduction</h2>
+<p>Unsupervised methods that find structure without labels.</p>
+<div class="g g2">
+<div class="card" style="--c:#4ade80"><h4>🎯 k-Means</h4><p>Pick k centers; assign each point to its nearest center; move each center to the mean of its points; repeat until stable. Fast, but assumes round, similar-sized clusters and needs k chosen in advance.</p></div>
+<div class="card" style="--c:#38bdf8"><h4>🌫️ DBSCAN</h4><p>Groups points in dense regions and marks sparse points as noise. Finds odd-shaped clusters and needs no k, but struggles when densities vary.</p></div>
+<div class="card" style="--c:#fbbf24"><h4>🌳 Hierarchical clustering</h4><p>Repeatedly merge the closest clusters, producing a dendrogram you can cut at any level.</p></div>
+<div class="card" style="--c:#f472b6"><h4>🔔 Gaussian mixture models</h4><p>Soft clustering: each point gets a probability of belonging to each of several bell-shaped clusters, fit with the EM algorithm.</p></div></div>
+<pre># k-means (pseudocode)
+centers = random k points
+repeat until assignments stop changing:
+    labels = [argmin_j dist(x, centers[j]) for x in X]
+    centers[j] = mean(X[labels == j]) for each j</pre>
+<h3>Reducing dimensions</h3>
+<div class="tw"><table><tr><th>Method</th><th>Idea</th><th>Use</th></tr>
+<tr><td><b>PCA</b></td><td>Rotate to the directions of greatest variance (eigenvectors of the covariance matrix) and keep the top few.</td><td>Compression, denoising, speeding up other models</td></tr>
+<tr><td><b>t-SNE / UMAP</b></td><td>Non-linear maps that keep nearby points nearby in 2D or 3D.</td><td>Visualization only; distances between far clusters are not reliable</td></tr>
+<tr><td><b>Autoencoder</b></td><td>A neural net that squeezes data through a narrow layer and reconstructs it.</td><td>Learned compression, anomaly detection</td></tr></table></div></section>
+
+<section class="panel" id="p6"><h2>Neural networks and backpropagation</h2>
+<p>A neuron computes <code>a = f(w·x + b)</code>. Stack layers of neurons with non-linear activations <code>f</code> and the network can approximate very complex functions.</p>
+<figure><div class="fb"><svg viewBox="0 0 700 230" role="img" aria-label="Feed-forward network with forward and backward pass" font-family="Inter,system-ui,sans-serif"><rect width="700" height="230" rx="10" fill="#0d1130"/>
+<g fill="#5b21b6" stroke="#fff" stroke-opacity=".4"><circle cx="90" cy="60" r="16"/><circle cx="90" cy="110" r="16"/><circle cx="90" cy="160" r="16"/></g>
+<g fill="#1d4ed8" stroke="#fff" stroke-opacity=".4"><circle cx="270" cy="45" r="16"/><circle cx="270" cy="95" r="16"/><circle cx="270" cy="145" r="16"/><circle cx="270" cy="195" r="16"/></g>
+<g fill="#0e7490" stroke="#fff" stroke-opacity=".4"><circle cx="450" cy="70" r="16"/><circle cx="450" cy="120" r="16"/><circle cx="450" cy="170" r="16"/></g>
+<g fill="#166534" stroke="#fff" stroke-opacity=".4"><circle cx="620" cy="95" r="16"/><circle cx="620" cy="145" r="16"/></g>
+<g stroke="#6b6f95" stroke-opacity=".5"><line x1="106" y1="60" x2="254" y2="45"/><line x1="106" y1="60" x2="254" y2="145"/><line x1="106" y1="110" x2="254" y2="95"/><line x1="106" y1="110" x2="254" y2="195"/><line x1="106" y1="160" x2="254" y2="95"/><line x1="106" y1="160" x2="254" y2="145"/><line x1="286" y1="45" x2="434" y2="70"/><line x1="286" y1="95" x2="434" y2="120"/><line x1="286" y1="145" x2="434" y2="170"/><line x1="286" y1="195" x2="434" y2="120"/><line x1="466" y1="70" x2="604" y2="95"/><line x1="466" y1="120" x2="604" y2="145"/><line x1="466" y1="170" x2="604" y2="95"/></g>
+<text x="90" y="215" text-anchor="middle" font-size="11" fill="#c9cef0">Input</text><text x="270" y="228" text-anchor="middle" font-size="11" fill="#c9cef0">Hidden</text><text x="450" y="205" text-anchor="middle" font-size="11" fill="#c9cef0">Hidden</text><text x="620" y="185" text-anchor="middle" font-size="11" fill="#c9cef0">Output</text>
+<text x="350" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4ade80">Forward pass: compute prediction and loss →</text>
+<text x="350" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#f472b6">← Backward pass: send gradients back, update weights</text></svg></div><figcaption><b>Figure 3.</b> Training alternates a forward pass and a backward pass.</figcaption></figure>
+<h3>Backpropagation</h3>
+<p>Backprop applies the chain rule of calculus layer by layer, from the output back to the input, to compute how much each weight contributed to the loss. Then an optimizer (usually Adam or SGD with momentum) updates the weights. Frameworks such as PyTorch and JAX compute these gradients automatically.</p>
+<div class="tw"><table><tr><th>Activation</th><th>Formula</th><th>Note</th></tr>
+<tr><td>ReLU</td><td><code>max(0, x)</code></td><td>Default for hidden layers; cheap, avoids saturating</td></tr>
+<tr><td>Sigmoid</td><td><code>1/(1+e^−x)</code></td><td>Binary output probabilities</td></tr>
+<tr><td>Tanh</td><td><code>(e^x − e^−x)/(e^x + e^−x)</code></td><td>Zero-centred, older RNNs</td></tr>
+<tr><td>Softmax</td><td><code>e^xᵢ / Σ e^xⱼ</code></td><td>Multi-class probabilities</td></tr>
+<tr><td>GELU / SwiGLU</td><td>smooth gated variants</td><td>Common in transformers</td></tr></table></div>
+<h3>Making training work</h3>
+<ul class="chk"><li><b>Normalization</b> (batch norm, layer norm) stabilizes training.</li><li><b>Dropout</b> randomly switches off neurons during training to reduce overfitting.</li><li><b>Residual connections</b> let gradients flow through very deep networks.</li><li><b>Weight initialization</b> and a sensible learning-rate schedule (warmup then decay) matter a lot.</li><li><b>Early stopping</b>: halt when validation loss stops improving.</li></ul></section>
+
+<section class="panel" id="p7"><h2>Deep architectures: CNN, RNN, Transformer</h2>
+<div class="tw"><table><tr><th>Architecture</th><th>Key idea</th><th>Best for</th></tr>
+<tr><td><b>CNN</b> (convolutional)</td><td>Small filters slide across the input and share weights, detecting edges, then textures, then objects. Pooling shrinks the map.</td><td>Images, audio spectrograms; examples: LeNet, ResNet</td></tr>
+<tr><td><b>RNN / LSTM / GRU</b></td><td>Process a sequence step by step, carrying a hidden state. Gates in LSTM and GRU help remember long-range information.</td><td>Older sequence models; largely replaced by transformers for language</td></tr>
+<tr><td><b>Transformer</b></td><td>Self-attention lets every token weigh every other token in parallel. Stacked blocks of attention plus feed-forward layers.</td><td>Language, vision (ViT), speech, multimodal models</td></tr>
+<tr><td><b>Graph neural network</b></td><td>Nodes pass messages to neighbours along edges.</td><td>Molecules, social networks, recommendations</td></tr></table></div>
+<h3>Self-attention in one line</h3>
+<pre>Attention(Q, K, V) = softmax( Q·Kᵀ / √d ) · V</pre>
+<p>Each token makes a query, key and value vector. Query-key similarity decides how much of each value to blend. Unlike an RNN, all positions are processed at once, which suits GPUs. For the full story of how large language models are built and run, see the <i>How LLMs Work</i> guide.</p>
+<div class="note"><b>Transfer learning:</b> start from a model pre-trained on a huge dataset and fine-tune it on your small one. This is how most vision and language projects are done today. Parameter-efficient methods such as LoRA train only small added matrices.</div></section>
+
+<section class="panel" id="p8"><h2>Reinforcement learning</h2>
+<p>An <b>agent</b> takes <b>actions</b> in an <b>environment</b>, receives a <b>reward</b>, and learns a <b>policy</b> that maximizes cumulative reward.</p>
+<figure><div class="fb"><svg viewBox="0 0 640 170" role="img" aria-label="Reinforcement learning loop" font-family="Inter,system-ui,sans-serif"><defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa3c7"/></marker></defs><rect width="640" height="170" rx="10" fill="#0d1130"/>
+<rect x="60" y="55" width="160" height="60" rx="10" fill="#7e22ce"/><text x="140" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Agent (policy)</text>
+<rect x="420" y="55" width="160" height="60" rx="10" fill="#0e7490"/><text x="500" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Environment</text>
+<path d="M220 72 L420 72" stroke="#9aa3c7" stroke-width="2" marker-end="url(#a2)"/><text x="320" y="64" text-anchor="middle" font-size="11" fill="#c9cef0">action</text>
+<path d="M420 98 L220 98" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)" stroke-dasharray="5 4"/><text x="320" y="116" text-anchor="middle" font-size="11" fill="#4ade80">new state + reward</text>
+<text x="320" y="150" text-anchor="middle" font-size="11" fill="#9aa3c7">repeat; learn to maximize total future reward</text></svg></div><figcaption><b>Figure 4.</b> The agent–environment loop.</figcaption></figure>
+<div class="tw"><table><tr><th>Algorithm</th><th>Idea</th></tr>
+<tr><td><b>Q-learning</b></td><td>Learn the value Q(s,a) of each action in each state with <code>Q ← Q + α[r + γ·max Q(s′,a′) − Q]</code>. Tabular for small problems.</td></tr>
+<tr><td><b>DQN</b></td><td>Replace the Q table with a neural network, using a replay buffer and a target network for stability. Known for Atari game play.</td></tr>
+<tr><td><b>Policy gradient (REINFORCE)</b></td><td>Directly adjust the policy to make high-reward actions more likely.</td></tr>
+<tr><td><b>Actor-critic, PPO</b></td><td>An actor picks actions; a critic estimates value to reduce variance. PPO limits how far each update can move the policy, which keeps training stable.</td></tr>
+<tr><td><b>RLHF / RL from verifiable rewards</b></td><td>Used to tune language models, either from human preference rankings or from checkable rewards such as correct math or passing tests.</td></tr></table></div>
+<div class="note"><b>Exploration vs exploitation:</b> the agent must sometimes try unfamiliar actions (e.g. ε-greedy: random action with probability ε) or it may never find better strategies.</div></section>
+
+<section class="panel" id="p9"><h2>Generative models</h2>
+<div class="g g2">
+<div class="card" style="--c:#a78bfa"><h4>🗣️ Autoregressive (LLMs)</h4><p>Model the probability of the next token given earlier ones, <code>p(x) = Π p(xₜ | x&lt;ₜ)</code>, then sample one token at a time. Used for text, code, and increasingly audio and images.</p></div>
+<div class="card" style="--c:#22d3ee"><h4>🌊 Diffusion models</h4><p>Training adds noise to data step by step; a network learns to remove it. Generation starts from pure noise and denoises gradually. Behind most modern image and video generators.</p></div>
+<div class="card" style="--c:#f472b6"><h4>⚔️ GANs</h4><p>A generator makes fakes while a discriminator tries to spot them; each improves against the other. Sharp samples but training can be unstable.</p></div>
+<div class="card" style="--c:#34d399"><h4>🧬 VAEs</h4><p>An encoder maps data to a smooth latent distribution and a decoder reconstructs it. Good for structured latent spaces; often blurrier output than diffusion.</p></div></div>
+<div class="note"><b>Related ideas:</b> embeddings turn text or images into vectors where similar items sit close together (used in search and RAG); contrastive learning (e.g. CLIP) trains matching image and text embeddings.</div></section>
+
+<section class="panel" id="p10"><h2>Evaluating models and avoiding traps</h2>
+<div class="g g2">
+<div class="card" style="--c:#f87171"><h4>🎭 Overfitting</h4><p>The model memorizes training data and fails on new data. Signs: training error low, validation error high. Fixes: more data, regularization, simpler model, dropout, early stopping.</p></div>
+<div class="card" style="--c:#fbbf24"><h4>🧊 Underfitting</h4><p>The model is too simple to capture the pattern; both training and validation error are high. Fix with a richer model or better features.</p></div></div>
+<h3>Data splits</h3>
+<p><b>Train</b> to fit parameters, <b>validation</b> to tune choices, <b>test</b> once at the end for an honest estimate. <b>Cross-validation</b> repeats this over several folds when data is scarce. Never let test information leak into training (for example, scaling using statistics from all the data).</p>
+<h3>Metrics</h3>
+<div class="tw"><table><tr><th>Metric</th><th>Meaning</th><th>When</th></tr>
+<tr><td>Accuracy</td><td>Share of correct predictions</td><td>Balanced classes only</td></tr>
+<tr><td>Precision</td><td>Of predicted positives, how many are right: TP/(TP+FP)</td><td>False alarms are costly</td></tr>
+<tr><td>Recall</td><td>Of real positives, how many found: TP/(TP+FN)</td><td>Misses are costly (disease screening)</td></tr>
+<tr><td>F1</td><td>Harmonic mean of precision and recall</td><td>Imbalanced classes</td></tr>
+<tr><td>ROC-AUC / PR-AUC</td><td>Quality across all thresholds</td><td>Comparing classifiers</td></tr>
+<tr><td>RMSE / MAE / R²</td><td>Regression error and variance explained</td><td>Numeric targets</td></tr></table></div>
+<div class="note warn"><b>Imbalance trap:</b> if 99% of transactions are legitimate, a model that always says "legitimate" scores 99% accuracy and catches no fraud. Use precision, recall and PR-AUC.</div>
+<h3>Bias–variance tradeoff</h3>
+<p>Simple models have high <b>bias</b> (systematic error); flexible models have high <b>variance</b> (sensitivity to the particular training set). Ensembles, regularization and more data push the balance in your favour. Also check for fairness across groups, data leakage, and distribution shift once deployed.</p></section>
+
+<section class="panel" id="p11"><h2>Which algorithm should I try?</h2>
+<div class="tw"><table><tr><th>Situation</th><th>Start with</th><th>Then consider</th></tr>
+<tr><td>Predict a number from tabular data</td><td>Linear / Ridge regression</td><td>Gradient boosting, random forest</td></tr>
+<tr><td>Classify tabular data</td><td>Logistic regression</td><td>Gradient boosting (XGBoost, LightGBM)</td></tr>
+<tr><td>Very small dataset</td><td>Regularized linear model, kNN, SVM</td><td>Naive Bayes for text</td></tr>
+<tr><td>Need to explain every decision</td><td>Linear model, shallow tree</td><td>Explainability tools (e.g. SHAP) on stronger models</td></tr>
+<tr><td>Group unlabeled data</td><td>k-means</td><td>DBSCAN, Gaussian mixtures, hierarchical</td></tr>
+<tr><td>Too many features</td><td>PCA, Lasso</td><td>Autoencoders, feature selection</td></tr>
+<tr><td>Images</td><td>Pre-trained CNN or vision transformer, fine-tuned</td><td>Data augmentation</td></tr>
+<tr><td>Text or language</td><td>Pre-trained transformer / LLM</td><td>TF-IDF + logistic regression as a baseline</td></tr>
+<tr><td>Time series</td><td>Naive and seasonal baselines, ARIMA-style models</td><td>Gradient boosting with lag features, sequence models</td></tr>
+<tr><td>Sequential decisions with rewards</td><td>Q-learning (small), PPO (large)</td><td>Model-based RL, offline RL</td></tr>
+<tr><td>Detect rare anomalies</td><td>Isolation Forest, autoencoder reconstruction error</td><td>One-class SVM</td></tr>
+<tr><td>Generate images</td><td>Diffusion models</td><td>GANs, VAEs</td></tr></table></div>
+<div class="note"><b>Practical workflow:</b> define the metric → build a trivial baseline → try a simple model → try gradient boosting or a pre-trained network → tune → check on held-out data → monitor after deployment. Better data usually beats a fancier algorithm.</div></section>
+
+<section class="panel" id="p12"><div class="hs">
+<div class="hs-top"><div class="hs-def"><span class="pill">Simple Definition</span><p>Machine learning is teaching a computer to find <mark>patterns in examples</mark> so it can make good guesses on new things it has never seen.</p></div><div class="hs-sign">🤖<br>ML =<br>✔ Examples<br>+<br>✔ Practice</div></div>
+<div class="g g3">
+<div class="hs-c a"><div class="ttl">How It Learns</div><div class="st"><b>1</b>Show it lots of examples (photos labeled cat or dog).</div><div class="ar">▼</div><div class="st"><b>2</b>It guesses, checks how wrong it was, and adjusts.</div><div class="ar">▼</div><div class="st"><b>3</b>After many rounds, it guesses well on new photos.</div></div>
+<div class="hs-c b"><div class="ttl">Simple Analogies</div><div class="bub">💭 Gradient descent is like walking downhill in fog: feel the slope, step down, repeat!</div><p class="mini"><b>Decision tree:</b> a game of 20 Questions.</p><p class="mini"><b>k-means:</b> sorting a pile of laundry into piles by colour.</p><p class="mini"><b>Overfitting:</b> memorizing last year's test answers instead of learning the subject.</p></div>
+<div class="hs-c c"><div class="ttl">Why It Matters</div><div class="why">📬 Spam filters, maps and recommendations use it.</div><div class="why">🩺 Helps spot patterns in medical images and science data.</div><div class="why">⚠️ It copies mistakes and biases in its data.</div><div class="why">🔍 Always test on new examples before trusting it.</div></div></div>
+<div class="hs-key"><b>🎯 Key Takeaway</b><p>Every ML algorithm is a <mark>model + a score for being wrong + a way to improve</mark>. Pick the simplest one that works, and test it on data it has not seen.</p></div>
+<div class="quiz"><h3>✅ Quick check</h3><p>A model gets 100% on its training data but 60% on new data. What happened?</p>
+<button class="opt" data-a="0" type="button">A) Underfitting: the model is too simple</button><button class="opt" data-a="1" type="button">B) Overfitting: it memorized the training data</button><button class="opt" data-a="0" type="button">C) The learning rate is too small</button><div class="fb2" id="fb2" aria-live="polite"></div></div></div></section>
+
+<section class="panel" id="p13"><h2>Cheat sheet and where to learn more</h2>
+<div class="tw"><table><tr><th>Family</th><th>Algorithms</th><th>One-line summary</th></tr>
+<tr><td>Linear</td><td>Linear, Ridge, Lasso, Logistic</td><td>Weighted sum plus a loss; fast and explainable</td></tr>
+<tr><td>Trees</td><td>Decision tree, Random forest, GBM / XGBoost</td><td>Split on features; ensembles win on tabular data</td></tr>
+<tr><td>Instance / kernel</td><td>kNN, SVM</td><td>Compare to neighbours or find the widest margin</td></tr>
+<tr><td>Probabilistic</td><td>Naive Bayes, Gaussian mixtures</td><td>Use Bayes' rule and probability distributions</td></tr>
+<tr><td>Unsupervised</td><td>k-means, DBSCAN, PCA, t-SNE/UMAP</td><td>Find groups and low-dimensional structure</td></tr>
+<tr><td>Neural</td><td>MLP, CNN, RNN/LSTM, Transformer, GNN</td><td>Layers trained by backprop and gradient descent</td></tr>
+<tr><td>Reinforcement</td><td>Q-learning, DQN, policy gradient, PPO</td><td>Learn actions from rewards</td></tr>
+<tr><td>Generative</td><td>Autoregressive LLMs, diffusion, GAN, VAE</td><td>Learn to produce new data like the training data</td></tr></table></div>
+<h3>Good places to continue</h3>
+<ul class="chk"><li>scikit-learn user guide: hands-on classical algorithms in Python.</li><li>"Attention Is All You Need" (Vaswani et al., 2017): the transformer paper.</li><li>"Deep Learning" by Goodfellow, Bengio and Courville: free textbook.</li><li>"Reinforcement Learning: An Introduction" by Sutton and Barto: free textbook.</li><li>"Denoising Diffusion Probabilistic Models" (Ho et al., 2020): the diffusion paper.</li><li>XGBoost (Chen and Guestrin, 2016) and Random Forests (Breiman, 2001).</li></ul>
+<p class="src">This guide summarizes well-established textbook material from memory and was not individually checked against sources. Formulas are standard; the decision-tree thresholds and similar examples are illustrative.</p></section>
+</main>
+<script>
+(function(){
+var T=[["🌐 Big Picture","#a78bfa"],["📐 Loss & Gradient Descent","#fbbf24"],["📈 Regression & Linear","#60a5fa"],["🌳 Trees & Ensembles","#34d399"],["📍 kNN, SVM, Bayes","#f97316"],["🧩 Clustering & PCA","#4ade80"],["🧠 Neural Nets","#c084fc"],["🏗️ CNN, RNN, Transformer","#22d3ee"],["🎮 Reinforcement","#f472b6"],["🎨 Generative","#e879f9"],["✅ Evaluation","#fb923c"],["🗺️ Which to Use","#38bdf8"],["🎒 For High Schoolers","#facc15"],["📚 Cheat Sheet","#a78bfa"]];
+var nav=document.getElementById('tabs'),ps=[].slice.call(document.querySelectorAll('.panel'));
+T.forEach(function(t,i){var b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.type='button';b.style.setProperty('--tc',t[1]);b.setAttribute('role','tab');b.textContent=t[0];b.onclick=function(){show(i,true)};nav.appendChild(b)});
+var tabs=[].slice.call(nav.children);
+function show(i,push){tabs.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});ps.forEach(function(p,k){p.classList.toggle('on',k===i)});tabs[i].scrollIntoView({block:'nearest',inline:'center'});if(push)try{history.replaceState(null,'','#tab-'+i)}catch(e){}}
+var m=/^#tab-(\d+)$/.exec(location.hash);if(m&&tabs[+m[1]])show(+m[1],false);
+/* theme */
+var r=document.documentElement,b=document.getElementById('th');
+function dark(){var t=r.getAttribute('data-theme');return t?t==='dark':!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)}
+function sync(){b.textContent=dark()?'☀️ Light':'🌙 Dark'}
+b.onclick=function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ml-theme',n)}catch(e){}sync()};
+try{var s=localStorage.getItem('ml-theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+sync();
+/* quiz */
+var fb=document.getElementById('fb2');
+[].forEach.call(document.querySelectorAll('.opt'),function(o){o.onclick=function(){[].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.remove('ok','bad')});var ok=o.dataset.a==='1';o.classList.add(ok?'ok':'bad');fb.textContent=ok?'Correct! Perfect on training data but poor on new data is the classic sign of overfitting.':'Not quite. Think about memorizing versus understanding.'}});
+/* gradient descent demo */
+var lr=document.getElementById('lr'),lrv=document.getElementById('lrv'),svg=document.getElementById('gd'),msg=document.getElementById('gdmsg'),NS='http://www.w3.org/2000/svg';
+function X(x){return 320+x*55}function Y(y){return 200-y*10}
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function draw(steps){
+  while(svg.childNodes.length>1)svg.removeChild(svg.lastChild);
+  var d='';for(var x=-5.5;x<=5.5;x+=0.1){d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:'#60a5fa','stroke-width':2.5}));
+  svg.appendChild(el('line',{x1:20,y1:200,x2:620,y2:200,stroke:'#3b4290'}));
+  var x=4,eta=+lr.value,pts=[x],div=false;
+  for(var i=0;i<steps;i++){x=x-eta*2*x;pts.push(x);if(Math.abs(x)>1e3){div=true;break}}
+  var prev=null;
+  pts.forEach(function(p,i){var yy=Math.min(p*p,22),xx=Math.max(-5.8,Math.min(5.8,p));var cx=X(xx),cy=Y(yy);
+    if(prev)svg.appendChild(el('line',{x1:prev[0],y1:prev[1],x2:cx,y2:cy,stroke:'#fbbf24','stroke-width':1.5,'stroke-dasharray':'4 3'}));
+    svg.appendChild(el('circle',{cx:cx,cy:cy,r:i===pts.length-1?6:3.5,fill:i===0?'#f472b6':(i===pts.length-1?'#4ade80':'#fbbf24')}));prev=[cx,cy]});
+  var last=pts[pts.length-1];
+  msg.textContent=div?'η = '+eta.toFixed(2)+': the steps grew each time and diverged. The learning rate is too large.':'η = '+eta.toFixed(2)+': after '+steps+' steps x ≈ '+last.toFixed(3)+(Math.abs(last)<0.05?' (converged near the minimum at 0).':' (still moving; try more steps or a larger η).');
+}
+lr.oninput=function(){lrv.textContent=(+lr.value).toFixed(2);draw(0)};
+document.getElementById('gdgo').onclick=function(){draw(12)};
+draw(0);
+})();
+</script>
+</body></html>
